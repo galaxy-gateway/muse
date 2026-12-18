@@ -1,5 +1,9 @@
 # muse
 
+<p align="center">
+  <img src="assets/logo.jpg" alt="muse" width="280">
+</p>
+
 A terminal music explorer. Browse a directory tree of audio, play it, and *see*
 it — a high-fidelity braille oscilloscope synced to the DAC plus a static
 waveform overview, in an elegant TUI.
