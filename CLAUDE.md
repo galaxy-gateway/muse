@@ -1,5 +1,7 @@
 # Project Context
 
+Follow the issue coordination rules in [AGENTS.md](AGENTS.md).
+
 This is a rust project using raw-http.
 
 
