@@ -13,7 +13,7 @@ muse            # explore the current directory
 muse ~/Music    # explore a directory
 ```
 
-## Status: MVP (Phase 0–1)
+## Status: 0.67.0
 
 - Lazy recursive file tree (dirs scanned on expand; dotfiles, non-media, and
   directories holding no music anywhere below them are hidden)
@@ -100,15 +100,40 @@ Requires `ffmpeg` on PATH only for the fallback decoder (HE-AAC / odd formats).
 
 ```
 src/
-  main.rs    terminal setup/teardown, event loop, --probe smoke test
-  app.rs     App state + key handling (single mutation surface)
-  audio.rs   decode (symphonia/ffmpeg) -> rtrb -> cpal; triple_buffer scope tap
-  media.rs   MediaProvider/Meta seam + audio provider + lofty tags
-  model.rs   lazy flattened file tree
-  ui.rs      all rendering (tree, inspector, scope, waveform, transport)
-  event.rs   input/tick/worker event bus
-  config.rs  theme
-  util.rs    formatting
+  main.rs         terminal setup/teardown, event loop, --probe smoke test
+  app/            App state + behavior (single mutation surface)
+    cmd.rs        command palette and context menus
+    input.rs      keyboard handling
+    mediakeys.rs  OS media keys / now-playing
+    mod.rs        App struct, event dispatch
+    mouse.rs      click, drag, and scroll
+    nav.rs        tree expand/collapse and cursor
+    panes.rs      drag-to-resize pane dividers
+    playback.rs   play / next / prev / loop
+    queue.rs      play queue and .m3u import/export
+    shuffle.rs    shuffle bag and history
+  archive.rs      in-memory zip/tar/7z listing and reads
+  audio.rs        decode (symphonia/ffmpeg) -> rtrb -> cpal; triple_buffer scope tap
+  beat.rs         onset/energy tracker for beat-reactive themes
+  color.rs        shared hue, gradient, and glow math
+  config.rs       themes, scope presets, persisted settings
+  dircache.rs     persistent per-directory recursive stats cache
+  effects/        one ThemeEffect per animated theme
+  event.rs        input/tick/worker event bus
+  media.rs        MediaProvider/Meta seam + audio provider + lofty tags
+  metacache.rs    persistent per-file metadata cache
+  model.rs        lazy flattened file tree
+  particles.rs    shared particle pool for animated themes
+  spectrum.rs     FFT spectrum analyzer bands
+  ui/             all rendering
+    inspector.rs  now-playing, waveform, oscilloscope
+    mod.rs        layout and draw entry
+    modals.rs     help sheet, theme picker, queue
+    overlay.rs    command palette, context menu, divider highlight
+    transport.rs  bottom progress/volume/loop bar
+    tree.rs       file tree, fuzzy results, selection panel
+    widgets.rs    shared panels, borders, hover-seek
+  util.rs         formatting
 ```
 
 ## Roadmap
